@@ -1,24 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Live Ride Tracker View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="LiveRideTrackerViewController" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="map-1a-2b3">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </mapView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="info-3c-4d5">
+                                <rect key="frame" x="16" y="60" width="361" height="180"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ETA: --" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eta-5e-6f7">
+                                        <rect key="frame" x="16" y="16" width="329" height="24"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Distance: --" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dist-7g-8h9">
+                                        <rect key="frame" x="16" y="48" width="329" height="21"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="driver-9i-0j1">
+                                        <rect key="frame" x="16" y="85" width="329" height="79"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Driver: --" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="driver-name-1k-2l3">
+                                                <rect key="frame" x="16" y="16" width="297" height="21"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Vehicle: --" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vehicle-3m-4n5">
+                                                <rect key="frame" x="16" y="45" width="297" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="driver-name-1k-2l3" firstAttribute="top" secondItem="driver-9i-0j1" secondAttribute="top" constant="16" id="c1"/>
+                                            <constraint firstItem="driver-name-1k-2l3" firstAttribute="leading" secondItem="driver-9i-0j1" secondAttribute="leading" constant="16" id="c2"/>
+                                            <constraint firstItem="driver-name-1k-2l3" firstAttribute="trailing" secondItem="driver-9i-0j1" secondAttribute="trailing" constant="-16" id="c3"/>
+                                            <constraint firstItem="vehicle-3m-4n5" firstAttribute="top" secondItem="driver-name-1k-2l3" secondAttribute="bottom" constant="8" id="c4"/>
+                                            <constraint firstItem="vehicle-3m-4n5" firstAttribute="leading" secondItem="driver-9i-0j1" secondAttribute="leading" constant="16" id="c5"/>
+                                            <constraint firstItem="vehicle-3m-4n5" firstAttribute="trailing" secondItem="driver-9i-0j1" secondAttribute="trailing" constant="-16" id="c6"/>
+                                            <constraint firstItem="vehicle-3m-4n5" firstAttribute="bottom" secondItem="driver-9i-0j1" secondAttribute="bottom" constant="-16" id="c7"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="eta-5e-6f7" firstAttribute="top" secondItem="info-3c-4d5" secondAttribute="top" constant="16" id="c8"/>
+                                    <constraint firstItem="eta-5e-6f7" firstAttribute="leading" secondItem="info-3c-4d5" secondAttribute="leading" constant="16" id="c9"/>
+                                    <constraint firstItem="eta-5e-6f7" firstAttribute="trailing" secondItem="info-3c-4d5" secondAttribute="trailing" constant="-16" id="c10"/>
+                                    <constraint firstItem="dist-7g-8h9" firstAttribute="top" secondItem="eta-5e-6f7" secondAttribute="bottom" constant="8" id="c11"/>
+                                    <constraint firstItem="dist-7g-8h9" firstAttribute="leading" secondItem="info-3c-4d5" secondAttribute="leading" constant="16" id="c12"/>
+                                    <constraint firstItem="dist-7g-8h9" firstAttribute="trailing" secondItem="info-3c-4d5" secondAttribute="trailing" constant="-16" id="c13"/>
+                                    <constraint firstItem="driver-9i-0j1" firstAttribute="top" secondItem="dist-7g-8h9" secondAttribute="bottom" constant="16" id="c14"/>
+                                    <constraint firstItem="driver-9i-0j1" firstAttribute="leading" secondItem="info-3c-4d5" secondAttribute="leading" constant="16" id="c15"/>
+                                    <constraint firstItem="driver-9i-0j1" firstAttribute="trailing" secondItem="info-3c-4d5" secondAttribute="trailing" constant="-16" id="c16"/>
+                                    <constraint firstItem="driver-9i-0j1" firstAttribute="bottom" secondItem="info-3c-4d5" secondAttribute="bottom" constant="-16" id="c17"/>
+                                </constraints>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Connecting..." textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="conn-5o-6p7">
+                                <rect key="frame" x="16" y="816" width="361" height="20"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="12"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="reconnect-7q-8r9">
+                                <rect key="frame" x="16" y="844" width="361" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="c18"/>
+                                </constraints>
+                                <state key="normal" title="Reconnect"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Reconnect">
+                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="reconnectButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="act-1"/>
+                                </connections>
+                            </button>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="map-1a-2b3" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="c19"/>
+                            <constraint firstItem="map-1a-2b3" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="c20"/>
+                            <constraint firstItem="map-1a-2b3" firstAttribute="trailing" secondItem="8bC-Xf-vdC" secondAttribute="trailing" id="c21"/>
+                            <constraint firstItem="map-1a-2b3" firstAttribute="bottom" secondItem="8bC-Xf-vdC" secondAttribute="bottom" id="c22"/>
+                            <constraint firstItem="info-3c-4d5" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="16" id="c23"/>
+                            <constraint firstItem="info-3c-4d5" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="c24"/>
+                            <constraint firstItem="info-3c-4d5" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" constant="-16" id="c25"/>
+                            <constraint firstItem="conn-5o-6p7" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="c26"/>
+                            <constraint firstItem="conn-5o-6p7" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" constant="-16" id="c27"/>
+                            <constraint firstItem="conn-5o-6p7" firstAttribute="bottom" secondItem="reconnect-7q-8r9" secondAttribute="top" constant="-8" id="c28"/>
+                            <constraint firstItem="reconnect-7q-8r9" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="c29"/>
+                            <constraint firstItem="reconnect-7q-8r9" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" constant="-16" id="c30"/>
+                            <constraint firstItem="reconnect-7q-8r9" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" constant="-16" id="c31"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="connectionStatusLabel" destination="conn-5o-6p7" id="outlet-1"/>
+                        <outlet property="distanceLabel" destination="dist-7g-8h9" id="outlet-2"/>
+                        <outlet property="driverInfoView" destination="driver-9i-0j1" id="outlet-3"/>
+                        <outlet property="driverNameLabel" destination="driver-name-1k-2l3" id="outlet-4"/>
+                        <outlet property="etaLabel" destination="eta-5e-6f7" id="outlet-5"/>
+                        <outlet property="mapView" destination="map-1a-2b3" id="outlet-6"/>
+                        <outlet property="reconnectButton" destination="reconnect-7q-8r9" id="outlet-7"/>
+                        <outlet property="vehicleInfoLabel" destination="vehicle-3m-4n5" id="outlet-8"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="20" y="3"/>
         </scene>
     </scenes>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color white="0.23529411764705882" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>
